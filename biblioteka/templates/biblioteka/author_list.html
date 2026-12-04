@@ -9,6 +9,16 @@
 <section>
     <h2>Autorzy</h2>
 
+    <p>
+        <a
+            class="button-link"
+            href="{% url 'author_add' %}"
+            style="width: 100%; box-sizing: border-box; text-align: center; margin-bottom: 1rem;"
+        >
+            Dodaj autora
+        </a>
+    </p>
+
     <ul>
         {% for author in authors %}
             <li>

@@ -1,0 +1,36 @@
+{% extends "biblioteka/base.html" %}
+
+
+{% block title %}
+    Dodaj autora — Biblioteka
+{% endblock %}
+
+
+{% block content %}
+
+    <section class="form-section">
+
+        <h2>Dodaj autora</h2>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                Zapisz
+            </button>
+
+            <a
+                class="button-link"
+                href="{% url 'author_list' %}"
+            >
+                Anuluj
+            </a>
+
+        </form>
+
+    </section>
+
+{% endblock %}
