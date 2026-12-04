@@ -54,6 +54,27 @@
         <p>
             <a
                 class="button-link"
+                href="{% url 'author_edit' author.id %}"
+            >
+                Edytuj
+            </a>
+
+            <a
+                class="button-link"
+                href="{% url 'book_add' %}"
+            >
+                Dodaj książkę
+            </a>
+
+            <a
+                class="button-link danger-link"
+                href="{% url 'author_delete' author.id %}"
+            >
+                Usuń
+            </a>
+
+            <a
+                class="button-link"
                 href="{% url 'author_list' %}"
             >
                 Powrót do autorów

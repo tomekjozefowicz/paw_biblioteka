@@ -1,0 +1,57 @@
+{% extends "biblioteka/base.html" %}
+
+
+{% block title %}
+    Usuń autora — Biblioteka
+{% endblock %}
+
+
+{% block content %}
+
+    <section class="form-section">
+
+        <h2>Usuń autora</h2>
+
+        <p>
+            Czy na pewno chcesz usunąć:
+        </p>
+
+        <p>
+            <strong>
+                {{ author.first_name }} {{ author.last_name }}
+            </strong>
+        </p>
+
+        <p>
+            <strong><i>
+                Ostrzeżenie: spowoduje to również usunięcie wszystkich książek tego autora!
+            </i></strong>
+        </p>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <div class="form-actions">
+
+                <button
+                    class="danger-button"
+                    type="submit"
+                >
+                    Tak, usuń
+                </button>
+
+                <a
+                    class="button-link"
+                    href="{% url 'author_detail' author.id %}"
+                >
+                    Anuluj
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+{% endblock %}

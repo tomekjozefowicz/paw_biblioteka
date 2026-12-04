@@ -2,7 +2,15 @@
 
 
 {% block title %}
-    Dodaj książkę — Biblioteka
+
+    {% if book %}
+        Edytuj {{ book.title }}
+    {% else %}
+        Dodaj książkę
+    {% endif %}
+
+    — Biblioteka
+
 {% endblock %}
 
 
@@ -10,7 +18,13 @@
 
     <section class="form-section">
 
-        <h2>Dodaj książkę</h2>
+        <h2>
+            {% if book %}
+                Edytuj książkę
+            {% else %}
+                Dodaj książkę
+            {% endif %}
+        </h2>
 
         <form method="post">
 
@@ -20,16 +34,33 @@
 
             {{ form.as_p }}
 
-            <button type="submit">
-                Zapisz
-            </button>
+            <div class="form-actions">
 
-            <a
-                class="button-link"
-                href="{% url 'book_list' %}"
-            >
-                Anuluj
-            </a>
+                <button type="submit">
+                    Zapisz
+                </button>
+
+                {% if book %}
+
+                    <a
+                        class="button-link"
+                        href="{% url 'book_detail' book.id %}"
+                    >
+                        Anuluj
+                    </a>
+
+                {% else %}
+
+                    <a
+                        class="button-link"
+                        href="{% url 'book_list' %}"
+                    >
+                        Anuluj
+                    </a>
+
+                {% endif %}
+
+            </div>
 
         </form>
 

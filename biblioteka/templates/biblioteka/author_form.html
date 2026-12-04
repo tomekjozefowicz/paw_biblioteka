@@ -2,7 +2,13 @@
 
 
 {% block title %}
-    Dodaj autora — Biblioteka
+    {% if author %}
+        Edytuj {{ author.first_name }} {{ author.last_name }}
+    {% else %}
+        Dodaj autora
+    {% endif %}
+
+    — Biblioteka
 {% endblock %}
 
 
@@ -10,7 +16,15 @@
 
     <section class="form-section">
 
-        <h2>Dodaj autora</h2>
+        <h2>
+
+            {% if author %}
+                Edytuj autora
+            {% else %}
+                Dodaj autora
+            {% endif %}
+
+        </h2>
 
         <form method="post">
 
