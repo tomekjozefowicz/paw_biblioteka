@@ -5,6 +5,14 @@ from django.contrib.auth.decorators import login_required, permission_required
 from .models import Author, Book
 from .forms import AuthorForm, BookForm
 
+from rest_framework import status
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+
+from .permissions import BookAPIPermission
+from .serializers import BookSerializer
+
 
 def home(request):
     context = {
@@ -350,4 +358,61 @@ def register(request):
         request,
         "registration/register.html",
         context,
+        
+    )
+
+
+@api_view(["GET", "POST"])
+@permission_classes([IsAuthenticated, BookAPIPermission])
+def book_api_list(request):
+
+    if request.method == "GET":
+        books = Book.objects.all().order_by(
+            "title",
+        )
+
+        serializer = BookSerializer(
+            books,
+            many=True,
+        )
+
+        return Response(
+            serializer.data,
+        )
+
+    serializer = BookSerializer(
+        data=request.data,
+    )
+
+    if serializer.is_valid():
+        serializer.save()
+
+        return Response(
+            serializer.data,
+            status=status.HTTP_201_CREATED,
+        )
+
+    return Response(
+        serializer.errors,
+        status=status.HTTP_400_BAD_REQUEST,
+
+        
+    )
+
+
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def book_api_detail(request, book_id):
+
+    book = get_object_or_404(
+        Book,
+        id=book_id,
+    )
+
+    serializer = BookSerializer(
+        book,
+    )
+
+    return Response(
+        serializer.data,
     )

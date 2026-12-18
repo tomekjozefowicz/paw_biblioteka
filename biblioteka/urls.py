@@ -104,4 +104,16 @@ urlpatterns = [
     views.register,
     name="register",
     ),
+
+    path(
+    "api/books/",
+    views.book_api_list,
+    name="book_api_list",
+    ),
+
+    path(
+    "api/books/<int:book_id>/",
+    views.book_api_detail,
+    name="book_api_detail",
+    ),
 ]
