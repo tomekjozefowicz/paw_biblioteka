@@ -1,8 +1,10 @@
 from django.shortcuts import get_object_or_404, redirect, render
+from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.decorators import login_required, permission_required
 
 from .models import Author, Book
-
 from .forms import AuthorForm, BookForm
+
 
 def home(request):
     context = {
@@ -16,7 +18,7 @@ def home(request):
         context,
     )
 
-
+@login_required
 def book_list(request):
     books = Book.objects.all().order_by(
         "title",
@@ -59,7 +61,7 @@ def book_list(request):
         context,
     )
 
-
+@login_required
 def book_detail(request, book_id):
     book = get_object_or_404(
         Book,
@@ -76,7 +78,7 @@ def book_detail(request, book_id):
         context,
     )
 
-
+@login_required
 def author_list(request):
     authors = Author.objects.all().order_by(
         "last_name",
@@ -94,6 +96,7 @@ def author_list(request):
     )
 
 
+@login_required
 def author_detail(request, author_id):
     author = get_object_or_404(
         Author,
@@ -124,6 +127,14 @@ def about(request):
         "biblioteka/about.html",
     )
 
+@login_required
+@permission_required(
+    "biblioteka.add_book",
+    raise_exception=True,
+)
+
+@login_required
+@permission_required("biblioteka.add_book", raise_exception=True)
 def book_add(request):
 
     if request.method == "POST":
@@ -152,6 +163,8 @@ def book_add(request):
         context,
     )
 
+@login_required
+@permission_required("biblioteka.add_author", raise_exception=True)
 def author_add(request):
 
     if request.method == "POST":
@@ -160,10 +173,11 @@ def author_add(request):
         )
 
         if form.is_valid():
-            form.save()
+            author = form.save()
 
             return redirect(
-                "author_list",
+                "author_detail",
+                author_id=author.id,
             )
 
     else:
@@ -179,6 +193,9 @@ def author_add(request):
         context,
     )
 
+
+@login_required
+@permission_required("biblioteka.change_book", raise_exception=True)
 def book_edit(request, book_id):
     book = get_object_or_404(
         Book,
@@ -192,7 +209,7 @@ def book_edit(request, book_id):
         )
 
         if form.is_valid():
-            book = form.save()
+            form.save()
 
             return redirect(
                 "book_detail",
@@ -215,6 +232,8 @@ def book_edit(request, book_id):
         context,
     )
 
+@login_required
+@permission_required("biblioteka.delete_book", raise_exception=True)
 def book_delete(request, book_id):
     book = get_object_or_404(
         Book,
@@ -237,6 +256,9 @@ def book_delete(request, book_id):
         "biblioteka/book_confirm_delete.html",
         context,
     )
+
+@login_required
+@permission_required("biblioteka.change_author", raise_exception=True)
 def author_edit(request, author_id):
     author = get_object_or_404(
         Author,
@@ -250,7 +272,7 @@ def author_edit(request, author_id):
         )
 
         if form.is_valid():
-            author = form.save()
+            form.save()
 
             return redirect(
                 "author_detail",
@@ -273,6 +295,11 @@ def author_edit(request, author_id):
         context,
     )
 
+@login_required
+@permission_required(
+    ("biblioteka.delete_author", "biblioteka.delete_book"),
+    raise_exception=True,
+)
 def author_delete(request, author_id):
     author = get_object_or_404(
         Author,
@@ -293,5 +320,34 @@ def author_delete(request, author_id):
     return render(
         request,
         "biblioteka/author_confirm_delete.html",
+        context,
+    )
+
+@login_required
+@permission_required("auth.add_user", raise_exception=True)
+def register(request):
+
+    if request.method == "POST":
+        form = UserCreationForm(
+            request.POST,
+        )
+
+        if form.is_valid():
+            form.save()
+
+            return redirect(
+                "home",
+            )
+
+    else:
+        form = UserCreationForm()
+
+    context = {
+        "form": form,
+    }
+
+    return render(
+        request,
+        "registration/register.html",
         context,
     )

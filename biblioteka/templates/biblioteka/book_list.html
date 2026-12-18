@@ -11,13 +11,16 @@
         <h2>Lista książek</h2>
 
         <p>
-            <a
-                class="button-link"
-                href="{% url 'book_add' %}"
-                style="width: 100%; box-sizing: border-box; text-align: center; margin-bottom: 1rem;"
-            >
-                Dodaj książkę
-            </a>
+            {% if perms.biblioteka.add_book %}
+
+                <a
+                    class="button-link"
+                    href="{% url 'book_add' %}"
+                >
+                    Dodaj książkę
+                </a>
+
+            {% endif %}
         </p>
 
         <form
@@ -111,12 +114,38 @@
 
                     </div>
 
-                    <a
-                        class="button-link"
-                        href="{% url 'book_detail' book.id %}"
-                    >
-                        Szczegóły
-                    </a>
+                    <div class="card-actions">
+
+                        <a
+                            class="button-link"
+                            href="{% url 'book_detail' book.id %}"
+                        >
+                            Szczegóły
+                        </a>
+
+                        {% if perms.biblioteka.change_book %}
+
+                            <a
+                                class="button-link"
+                                href="{% url 'book_edit' book.id %}"
+                            >
+                                Edytuj
+                            </a>
+
+                        {% endif %}
+
+                        {% if perms.biblioteka.delete_book %}
+
+                            <a
+                                class="button-link danger-link"
+                                href="{% url 'book_delete' book.id %}"
+                            >
+                                Usuń
+                            </a>
+
+                        {% endif %}
+
+                    </div>
 
                 </article>
 

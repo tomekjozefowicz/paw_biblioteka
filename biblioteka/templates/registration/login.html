@@ -1,0 +1,39 @@
+{% extends "biblioteka/base.html" %}
+
+
+{% block title %}
+    Logowanie — Biblioteka
+{% endblock %}
+
+
+{% block content %}
+
+    <section class="form-section">
+
+        <h2>Logowanie</h2>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            {% if next %}
+
+                <input
+                    type="hidden"
+                    name="next"
+                    value="{{ next }}"
+                >
+
+            {% endif %}
+
+            <button type="submit">
+                Zaloguj
+            </button>
+
+        </form>
+
+    </section>
+
+{% endblock %}
